@@ -1,0 +1,46 @@
+/* Flamingo Radar: variáveis oficiais da marca (padrão do site, v1.0, 13/12/2026).
+   Fonte única de cor, letra, espaço e canto. Nenhuma página define esses valores por conta própria.
+   O manual completo está em marca.html. */
+:root {
+  /* Fundos */
+  --night: #0d0c1a;      /* Noite: fundo principal */
+  --ink: #070810;        /* Tinta: texto sobre claro, contornos */
+  --dusk: #1f1f38;       /* Crepúsculo: painéis e campos */
+  --twilight: #25244a;   /* Anoitecer: meio dos degradês de topo */
+  --dusk-2: #2f2e52;     /* Crepúsculo claro: etiquetas, hover */
+  --haze: #38365d;       /* Névoa: início dos degradês de topo */
+  --plum: #583660;       /* Ameixa: profundidade */
+  --sea: #09182c;        /* Mar: fundo do mapa */
+  --sea-day: #015a90;    /* Mar de dia: fundo do mapa diurno */
+
+  /* Texto */
+  --lav: #ccc2f5;        /* Lavanda: texto de apoio */
+  --lav-soft: #e5ddff;   /* Lavanda clara: texto principal */
+  --cream: #fff9cb;      /* Creme: títulos */
+
+  /* Marca e ação */
+  --pink: #ffb2c6;       /* Rosa flamingo: botões e ações */
+  --pink-hi: #ffc6d5;    /* Rosa flamingo claro: hover */
+  --pink-lo: #e58fb0;    /* Rosa flamingo escuro: sombra de volume */
+  --hot: #ff6b9d;        /* Rosa neon: marca e destaques */
+  --orange: #ffad36;     /* Laranja pôr do sol: rotas, avisos, achados */
+
+  /* Degradê */
+  --violet: #7c5cc4;
+  --orchid: #c77bc0;
+  --peach: #ffd4a8;
+  --sunset: linear-gradient(90deg, var(--violet) 0%, var(--orchid) 30%, var(--pink) 58%, var(--peach) 80%, var(--orange) 100%);
+  --wordmark: linear-gradient(180deg, var(--cream) 10%, var(--pink) 55%, var(--orchid) 100%);
+  --line: rgba(204, 194, 245, 0.16);
+
+  /* Letras */
+  --display: "Limelight", "Outfit", sans-serif;
+  --body: "Outfit", system-ui, sans-serif;
+  --t-xs: 12.5px; --t-sm: 14px; --t-md: 16px; --t-lg: 19px; --t-xl: 23px; --t-2xl: 28px; --t-3xl: 34px;
+
+  /* Espaço */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  /* Cantos */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 99px;
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flamingo Radar, manual da marca</title>
+  <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+  <meta name="theme-color" content="#0d0c1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--night); color: var(--lav-soft); font-family: var(--body); font-size: var(--t-md); line-height: 1.55; }
+    a { color: var(--pink); }
+    :focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--s5); }
+
+    .cover { background: linear-gradient(180deg, var(--haze) 0%, var(--twilight) 40%, var(--night) 100%); }
+    .cover .wrap { padding-top: var(--s5); padding-bottom: var(--s7); }
+    .back { font-size: var(--t-sm); }
+    .lockup { display: flex; align-items: center; gap: var(--s5); margin-top: var(--s7); flex-wrap: wrap; }
+    .lockup img { width: 132px; height: 132px; flex: none; }
+    .wordmark { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 9vw, 92px); line-height: 0.95; margin: 0; background: var(--wordmark); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .version { display: inline-block; margin-top: var(--s4); font-size: var(--t-xs); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: var(--s1) var(--s3); border-radius: var(--r-pill); background: var(--pink); color: var(--ink); }
+    .cover p { max-width: 60ch; margin: var(--s4) 0 0; font-size: var(--t-lg); color: var(--lav); }
+    .band { height: 10px; background: var(--sunset); }
+
+    section { padding: var(--s7) 0 var(--s2); }
+    h2 { font-family: var(--display); font-weight: 400; font-size: var(--t-3xl); line-height: 1.1; margin: 0 0 var(--s2); color: var(--cream); }
+    h3 { font-size: var(--t-md); font-weight: 600; margin: 0 0 var(--s1); color: var(--lav-soft); }
+    .lead { max-width: 66ch; margin: 0 0 var(--s5); color: var(--lav); }
+    .grid { display: grid; gap: var(--s4); }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .panel { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s5); background: var(--dusk); }
+    .panel p { margin: var(--s2) 0 0; color: var(--lav); font-size: var(--t-sm); }
+    code { font-family: inherit; color: var(--cream); font-variant-numeric: tabular-nums; }
+
+    figure { margin: 0; }
+    figcaption { font-size: var(--t-xs); margin-top: var(--s2); text-align: center; color: var(--lav); }
+    .logo-tile { border-radius: var(--r-lg); min-height: 170px; display: grid; place-items: center; padding: var(--s5); border: 1px solid var(--line); }
+    .logo-row { display: flex; align-items: center; gap: var(--s3); }
+    .logo-row img { width: 56px; height: 56px; flex: none; }
+    .logo-row span { font-family: var(--display); font-size: var(--t-2xl); line-height: 1; white-space: nowrap; }
+    .g3 .logo-row img { width: 40px; height: 40px; }
+    .g3 .logo-row span { font-size: var(--t-lg); }
+    .on-night { background: var(--night); }
+    .on-night span { background: var(--wordmark); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .on-sunset { background: var(--sunset); }
+    .on-cream { background: var(--cream); }
+    .on-plum { background: var(--plum); }
+    .on-sunset span, .on-cream span { color: var(--ink); }
+    .on-plum span { color: var(--cream); }
+    .stack { display: grid; justify-items: center; gap: var(--s3); text-align: center; }
+    .stack img { width: 96px; height: 96px; }
+    .sizes { display: flex; align-items: flex-end; gap: var(--s5); flex-wrap: wrap; margin-top: var(--s3); }
+    .sizes figcaption { margin-top: var(--s1); }
+    .sizes img { display: block; margin: 0 auto; }
+    .clear { position: relative; display: inline-grid; place-items: center; padding: 30px; border: 1px dashed var(--pink); border-radius: var(--r-sm); margin-top: var(--s3); }
+    .clear img { width: 120px; height: 120px; display: block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+    th, td { text-align: left; padding: var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--cream); font-weight: 600; }
+    td { color: var(--lav); }
+    .scroll { overflow-x: auto; }
+
+    .ratio { display: flex; height: 44px; border-radius: var(--r-md); overflow: hidden; margin: 0 0 var(--s4); }
+    .ratio span { display: grid; place-items: center; font-size: var(--t-xs); font-weight: 600; color: var(--ink); }
+    .swatches { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .sw { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--dusk); }
+    .sw i { display: block; height: 76px; }
+    .sw div { padding: var(--s3); font-size: var(--t-xs); color: var(--lav); }
+    .sw b { display: block; color: var(--lav-soft); font-size: var(--t-sm); font-weight: 600; }
+
+    .type-display { font-family: var(--display); font-size: clamp(34px, 6vw, 56px); line-height: 1.05; color: var(--cream); margin: var(--s3) 0 0; }
+    .type-body { font-size: var(--t-md); margin: var(--s3) 0 0; color: var(--lav-soft); max-width: 46ch; }
+    ul.rules { margin: var(--s3) 0 0; padding-left: var(--s5); color: var(--lav); font-size: var(--t-sm); }
+    ul.rules li { margin-bottom: var(--s2); max-width: 70ch; }
+    .scale { display: flex; align-items: flex-end; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s3); }
+    .scale div { text-align: center; font-size: var(--t-xs); color: var(--lav); }
+    .scale i { display: block; background: var(--pink); margin: 0 auto var(--s2); border-radius: 2px; }
+    .radii { display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s3); }
+    .radii div { width: 84px; height: 56px; border: 2px solid var(--pink); display: grid; place-items: center; font-size: var(--t-xs); color: var(--lav); }
+
+    .pins { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--s3); }
+    .pins img { width: 42px; height: 48px; display: block; margin: 0 auto; filter: drop-shadow(0 3px 4px rgba(7, 8, 16, 0.55)); }
+    .anat { display: flex; gap: var(--s5); align-items: center; flex-wrap: wrap; }
+    .anat img { width: 84px; height: 96px; }
+
+    .btn { border: 1px solid transparent; border-radius: var(--r-pill); padding: var(--s2) var(--s5); font: inherit; font-weight: 600; }
+    .btn-primary { background: var(--pink); color: var(--ink); }
+    .btn-ghost { background: transparent; border-color: var(--line); color: var(--lav-soft); }
+    .chip { font-size: var(--t-xs); padding: 3px var(--s3); border-radius: var(--r-pill); background: var(--dusk-2); }
+    .cluster { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--pink-hi), var(--pink) 55%, var(--pink-lo)); border: 2px solid var(--ink); box-shadow: 0 0 0 4px rgba(255, 178, 198, 0.25); color: var(--ink); font-weight: 700; font-size: var(--t-xs); }
+    .row { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; margin-top: var(--s3); }
+
+    .say { border-left: 3px solid var(--pink); padding-left: var(--s4); }
+    .dont { border-left-color: var(--orange); }
+    .say p { margin: 0 0 var(--s2); font-size: var(--t-md); }
+    footer { margin-top: var(--s8); border-top: 1px solid var(--line); padding: var(--s5) 0 var(--s7); font-size: var(--t-xs); color: rgba(204, 194, 245, 0.65); }
+  </style>
+</head>
+<body>
+  <header class="cover">
+    <div class="wrap">
+      <a class="back" href="index.html">Voltar ao mapa</a>
+      <div class="lockup">
+        <img src="assets/marca/simbolo.svg" alt="">
+        <h1 class="wordmark">Flamingo Radar</h1>
+      </div>
+      <span class="version">Padrão oficial do site · v1.0 · 13 de dezembro de 2026</span>
+      <p>Este é o manual da marca. Tudo o que o site mostra, da logo ao canto de um botão, segue o que está escrito aqui. Se uma tela nova precisar de algo que o manual não prevê, o manual muda primeiro.</p>
+    </div>
+    <div class="band"></div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>A ideia</h2>
+      <p class="lead">A noite de neon de uma cidade de praia, vista de cima, em uma tela de radar. O fundo é sempre escuro, como o céu depois do pôr do sol; a cor entra em poucos pontos e sempre quente. O flamingo é o guia: ele já viu tudo e mostra onde está.</p>
+      <div class="grid g3">
+        <div class="panel"><h3>Nome</h3><p>Flamingo Radar. Sempre duas palavras, com iniciais maiúsculas. Nunca FlamingoRadar, FR ou "o Flamingo". Em endereços e perfis: <code>flamingoradar</code>.</p></div>
+        <div class="panel"><h3>Assinatura no Brasil</h3><p>"tudo VI". O VI é o seis do jogo e também "eu vi tudo". Sempre em minúsculas, com o VI em maiúsculas.</p></div>
+        <div class="panel"><h3>Assinatura em inglês</h3><p>"seen it all" é a proposta para a versão em inglês. Ainda falta aprovação.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>A logo oficial</h2>
+      <p class="lead">A logo se chama Varredura: o flamingo no centro de uma tela de radar, com o feixe varrendo no alto à direita e dois achados em laranja. O flamingo olha para a direita, na direção do nome. O nome é sempre escrito em Limelight.</p>
+      <div class="grid g2">
+        <figure><div class="logo-tile on-night"><div class="logo-row"><img src="assets/marca/simbolo.svg" alt=""><span>Flamingo Radar</span></div></div><figcaption>Horizontal, a versão principal</figcaption></figure>
+        <figure><div class="logo-tile on-night"><div class="stack"><img src="assets/marca/simbolo.svg" alt=""><div class="logo-row"><span>Flamingo Radar</span></div></div></div><figcaption>Empilhada, para espaços quadrados</figcaption></figure>
+      </div>
+      <div class="grid g3" style="margin-top:var(--s4)">
+        <figure><div class="logo-tile on-cream"><div class="logo-row"><img src="assets/marca/simbolo-tinta.svg" alt=""><span>Flamingo Radar</span></div></div><figcaption>Uma cor, tinta sobre creme</figcaption></figure>
+        <figure><div class="logo-tile on-sunset"><div class="logo-row"><img src="assets/marca/simbolo-tinta.svg" alt=""><span>Flamingo Radar</span></div></div><figcaption>Uma cor, tinta sobre o pôr do sol</figcaption></figure>
+        <figure><div class="logo-tile on-plum"><div class="logo-row"><img src="assets/marca/simbolo-creme.svg" alt=""><span>Flamingo Radar</span></div></div><figcaption>Uma cor, creme sobre fundo colorido escuro</figcaption></figure>
+      </div>
+      <div class="grid g2" style="margin-top:var(--s4)">
+        <div class="panel"><h3>Espaço livre</h3><p>Em volta da logo fica livre um espaço igual a um quarto do diâmetro do símbolo. Nada entra nessa área.</p><div class="clear"><img src="assets/marca/simbolo.svg" alt=""></div></div>
+        <div class="panel"><h3>Tamanhos</h3><p>Até 32 px usa-se a versão reduzida, sem as linhas finas e com o flamingo maior (<code>favicon.svg</code>). Acima disso, a versão completa. Com o nome, a logo tem no mínimo 140 px de largura.</p>
+          <div class="sizes">
+            <figure><img src="assets/marca/favicon.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+            <figure><img src="assets/marca/favicon.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+            <figure><img src="assets/marca/simbolo.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+            <figure><img src="assets/marca/simbolo.svg" width="96" height="96" alt=""><figcaption>96</figcaption></figure>
+          </div></div>
+      </div>
+      <h3 style="margin-top:var(--s6)">Arquivos oficiais</h3>
+      <p class="lead" style="margin-bottom:var(--s3)">Ficam todos em <code>assets/marca/</code>. Ninguém redesenha nem copia o desenho para dentro de uma página: usa-se o arquivo.</p>
+      <div class="scroll"><table>
+        <tr><th>Arquivo</th><th>Para quê</th></tr>
+        <tr><td><code>simbolo.svg</code></td><td>Símbolo em cores, sobre fundo escuro. É o que aparece no topo do mapa.</td></tr>
+        <tr><td><code>simbolo-tinta.svg</code> · <code>simbolo-creme.svg</code></td><td>Símbolo de uma cor, para fundo claro e para fundo colorido escuro.</td></tr>
+        <tr><td><code>favicon.svg</code> · <code>favicon-32.png</code></td><td>Ícone da aba do navegador (versão reduzida).</td></tr>
+        <tr><td><code>simbolo-512.png</code> · <code>simbolo-192.png</code> · <code>simbolo-180.png</code></td><td>Foto de perfil e ícone de tela inicial do celular.</td></tr>
+        <tr><td><code>logo-horizontal.svg</code> · <code>logo-empilhada.svg</code> (e <code>-tinta</code>, <code>-creme</code>)</td><td>Logo com nome e assinatura em contornos. Não depende de fonte instalada: é a versão para gráfica, vídeo e terceiros.</td></tr>
+        <tr><td><code>logo-horizontal.png</code> (e <code>-tinta</code>, <code>-creme</code>)</td><td>Logo com nome e assinatura, fundo transparente, 1600 por 480.</td></tr>
+        <tr><td><code>logo-empilhada.png</code> (e <code>-tinta</code>)</td><td>Logo empilhada, fundo transparente, 1200 por 1200.</td></tr>
+        <tr><td><code>compartilhamento.png</code></td><td>Imagem que aparece quando o link do site é compartilhado, 1200 por 630.</td></tr>
+      </table></div>
+      <p class="lead" style="margin-top:var(--s3)">O desenho tem uma única fonte, <code>js/logo.js</code>. Para gerar os arquivos de novo: <code>node tools/gerar_marca.js</code>, <code>python -I tools/gerar_logo_svg.py</code> e <code>bash tools/exportar_png.sh</code>. As fontes usadas para os contornos ficam em <code>tools/fontes/</code>, com as licenças OFL.</p>
+    </section>
+
+    <section>
+      <h2>Cores</h2>
+      <p class="lead">Noite e crepúsculo ocupam quase toda a tela. Rosa flamingo é a cor de ação, rosa neon é da marca, laranja marca rotas, avisos e achados, creme fica para títulos. A faixa de pôr do sol aparece uma vez por tela, no topo.</p>
+      <div class="ratio" aria-label="Proporção de uso das cores">
+        <span style="flex:60;background:var(--night);color:var(--lav-soft)">Noite e crepúsculo · 60%</span>
+        <span style="flex:25;background:var(--lav)">Lavanda · 25%</span>
+        <span style="flex:10;background:var(--pink)">Rosa · 10%</span>
+        <span style="flex:5;background:var(--orange)">5%</span>
+      </div>
+      <div class="grid swatches" id="swatches"></div>
+      <div class="sw" style="margin-top:var(--s4)"><i style="background:var(--sunset);height:44px"></i><div><b>Faixa de pôr do sol</b><code>--sunset</code> · Violeta, Orquídea, Rosa flamingo, Pêssego e Laranja, da esquerda para a direita</div></div>
+      <h3 style="margin-top:var(--s6)">Contraste de leitura</h3>
+      <p class="lead" style="margin-bottom:var(--s3)">Calculado nesta página pela fórmula do WCAG. Texto normal precisa de 4,5 ou mais.</p>
+      <div class="scroll"><table id="contrast"><tr><th>Combinação</th><th>Amostra</th><th>Contraste</th><th>Uso</th></tr></table></div>
+    </section>
+
+    <section>
+      <h2>Letras</h2>
+      <p class="lead">Duas famílias, com papéis bem separados. As duas são gratuitas, do Google Fonts.</p>
+      <div class="grid g2">
+        <div class="panel">
+          <h3>Limelight, para títulos</h3>
+          <p class="type-display">Achados da ilha</p>
+          <ul class="rules"><li>Letreiro art déco, de cinema e hotel de praia.</li><li>Só em títulos e no nome da marca, nunca em texto corrido.</li><li>Tamanhos: 19, 23, 28 e 34 px; na capa, até 92 px.</li></ul>
+        </div>
+        <div class="panel">
+          <h3>Outfit, para todo o resto</h3>
+          <p class="type-body">Dentro de uma cabana de madeira sobre palafitas. Dá para chegar de barco.</p>
+          <ul class="rules"><li>Geométrica e fácil de ler em telas pequenas.</li><li>Peso 400 para texto, 600 para botões e nomes.</li><li>Tamanhos: 12,5, 14 e 16 px. O texto corrido é sempre 16.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Layout</h2>
+      <p class="lead">As medidas do site saem de três escalas curtas. Valor avulso não entra.</p>
+      <div class="grid g2">
+        <div class="panel"><h3>Espaçamento</h3><p>Margens, respiros e distâncias entre peças: 4, 8, 12, 16, 24, 32, 48 e 64 px (<code>--s1</code> a <code>--s8</code>).</p><div class="scale" id="scale"></div></div>
+        <div class="panel"><h3>Cantos</h3><p>8 px em campos e botões de ícone, 12 px em cartões pequenos, 16 px em painéis e janelas, pílula em botões e etiquetas.</p>
+          <div class="radii"><div style="border-radius:var(--r-sm)">8</div><div style="border-radius:var(--r-md)">12</div><div style="border-radius:var(--r-lg)">16</div><div style="border-radius:var(--r-pill)">pílula</div></div></div>
+        <div class="panel"><h3>Estrutura da tela</h3><p>Fundo sempre Noite. Faixa de pôr do sol uma vez por tela, no topo. Logo no canto superior esquerdo. Páginas de leitura têm no máximo 1040 px de largura.</p></div>
+        <div class="panel"><h3>Hierarquia</h3><p>Um botão rosa por tela, para a ação principal. As demais ações usam o botão de contorno ou o link sublinhado.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pinos e ícones</h2>
+      <p class="lead">Todo ponto do mapa usa o mesmo formato de pino: quadrado de cantos redondos com ponta embaixo, cor de fundo da categoria, contorno e desenho escuros. A maior parte vem do projeto aberto Open GTA 6 Map; os das categorias que não tinham pino próprio foram desenhados por nós no mesmo formato, e o dos flamingos usa o flamingo da nossa logo sobre Rosa neon.</p>
+      <div class="panel anat">
+        <img src="icons/pins/flamingo.svg" alt="Pino da categoria Flamingos">
+        <ul class="rules" style="margin-top:0">
+          <li>Tamanho de desenho 56 por 64; no mapa aparece com 35 por 40.</li>
+          <li>Contorno de 3 px na cor <code>#14121F</code>, que só existe nos pinos, por vir do conjunto original.</li>
+          <li>Um achado já encontrado fica cinza e com 40% de opacidade.</li>
+          <li>Vários pinos juntos viram um círculo rosa com a quantidade.</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top:var(--s4)"><div class="pins" id="pins"></div></div>
+    </section>
+
+    <section>
+      <h2>Peças da interface</h2>
+      <div class="grid g2">
+        <div class="panel"><h3>Botões</h3><div class="row"><button class="btn btn-primary">Marcar como encontrado</button><button class="btn btn-ghost">Sair da conta</button></div><p>Sempre em formato de pílula.</p></div>
+        <div class="panel"><h3>Etiquetas e grupos</h3><div class="row"><span class="chip">Vice City</span><span class="chip">Carta colecionável</span><span class="cluster">128</span></div><p>Etiquetas em crepúsculo claro; o círculo rosa agrupa pinos próximos.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Como a marca fala</h2>
+      <p class="lead">Como um amigo que já zerou o jogo: direto, animado e sem enrolar. Fala "você", usa o vocabulário de quem joga e diz exatamente o que cada botão faz.</p>
+      <div class="grid g2">
+        <div class="panel"><div class="say"><h3>Assim</h3><p>"Marcar como encontrado"</p><p>"Nada encontrado para 'jacaré'"</p><p>"Conta criada. Boas-vindas, Tester!"</p></div></div>
+        <div class="panel"><div class="say dont"><h3>Assim não</h3><p>"Enviar"</p><p>"Ops! Algo deu errado :("</p><p>"O MELHOR mapa de GTA do mundo!!!"</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>E-mails de conta</h2>
+      <p class="lead">Confirmação de e-mail, redefinição de senha, link de acesso, troca de e-mail, convite e código de confirmação seguem um só modelo: fundo Noite, cartão Crepúsculo com a faixa de pôr do sol no topo, nome em Limelight com a assinatura "tudo VI", título em creme, um único botão em pílula rosa flamingo e, no rodapé, o aviso de site de fãs e o crédito do mapa.</p>
+      <ul class="rules">
+        <li>Os arquivos ficam em <code>supabase/templates/</code> e são gerados por <code>node tools/gerar_emails.js</code>. Não editar à mão: mudar o texto no gerador e rodar de novo.</li>
+        <li>Programas de e-mail não leem variáveis CSS. Por isso o gerador copia os valores de <code>css/tokens.css</code> para dentro de cada e-mail; é a única exceção à regra das variáveis.</li>
+        <li>O cabeçalho usa o nome em texto, sem imagem, porque muitos programas bloqueiam imagens. Quando o site tiver endereço definitivo, a logo horizontal pode entrar no lugar.</li>
+        <li>Cada e-mail tem um só botão e repete o endereço em texto logo abaixo. A última linha diz o que fazer se a pessoa não pediu aquele e-mail.</li>
+        <li>A prévia de todos fica em <code>supabase/templates/previa.html</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>O que nunca fazer</h2>
+      <ul class="rules">
+        <li>Não usar o logotipo, a arte, as fontes ou as capturas oficiais do jogo. A semelhança fica no clima e nas cores.</li>
+        <li>Não escrever GTA, Grand Theft Auto, Rockstar ou Vice City no nome, no domínio ou no logotipo do site.</li>
+        <li>Manter sempre visíveis o aviso de site de fãs e o crédito do Open GTA 6 Map, que a licença CC BY 4.0 exige.</li>
+        <li>Não esticar, girar, espelhar nem recolorir a logo fora das versões mostradas aqui.</li>
+        <li>Não tirar o flamingo de dentro do radar nem usar o radar sem o flamingo.</li>
+        <li>Não colocar a logo colorida sobre fundo claro; nesse caso, use a versão de uma cor.</li>
+        <li>Não escrever cor, tamanho de letra, espaço ou canto direto em uma página: usar as variáveis de <code>css/tokens.css</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Registro do padrão</h2>
+      <p class="lead">Toda mudança na marca é anotada aqui, da mais nova para a mais antiga.</p>
+      <div class="scroll"><table>
+        <tr><th>Data</th><th>Versão</th><th>O que mudou</th></tr>
+        <tr><td>13/12/2026</td><td>1.2</td><td>
+          Novo padrão dos e-mails de conta (confirmação, redefinição de senha, link de acesso, troca de e-mail, convite e código), gerados por <code>tools/gerar_emails.js</code> em <code>supabase/templates/</code>.
+        </td></tr>
+        <tr><td>13/12/2026</td><td>1.1</td><td>
+          Nova cor Mar de dia (<code>--sea-day</code>, <code>#015A90</code>), fundo do mapa quando o estilo diurno está ligado.
+          Novo ícone <code>simbolo-192.png</code>, usado pelo aplicativo instalável (<code>manifest.webmanifest</code>).
+        </td></tr>
+        <tr><td>13/12/2026</td><td>1.0</td><td>
+          A logo Varredura foi escolhida entre três rotas e passa a ser a logo oficial e o padrão do site.
+          O flamingo antigo de 32 px saiu de uso e foi guardado em <code>assets/marca/arquivo/</code>.
+          Pacote oficial criado em <code>assets/marca/</code>.
+          Novo pino da categoria Flamingos.
+          Cores, letras, espaços e cantos reunidos em <code>css/tokens.css</code> e aplicados ao mapa e a este manual:
+          um só rosa neon (<code>#FF6B9D</code>), oito cores que estavam soltas ganharam nome, cantos reduzidos de seis para três medidas, texto corrido fixado em 16 px.
+          Logo com o nome em contornos gerada em SVG, nas versões horizontal e empilhada. A proposta que levou à escolha está em <a href="proposta-marca.html">proposta-marca.html</a>.
+        </td></tr>
+        <tr><td>13/12/2026</td><td>0.1</td><td>Primeiro guia de identidade, com o flamingo provisório.</td></tr>
+      </table></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Flamingo Radar é um site de fãs, sem vínculo com a Rockstar Games ou a Take-Two Interactive. Pinos e dados do mapa: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (fbritoferreira), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Glifos de apoio: Lucide, licença ISC.</div></footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    document.getElementById("pins").innerHTML = PINS.map((p) => `<img src="icons/pins/${p}" alt="" title="${p.replace(/\.\w+$/, "")}" loading="lazy">`).join("");
+
+    const COLORS = [
+      ["Noite", "--night", "Fundo principal"], ["Tinta", "--ink", "Texto sobre claro, contornos"],
+      ["Crepúsculo", "--dusk", "Painéis e campos"], ["Anoitecer", "--twilight", "Meio dos degradês de topo"],
+      ["Crepúsculo claro", "--dusk-2", "Etiquetas, hover"], ["Névoa", "--haze", "Início dos degradês de topo"],
+      ["Ameixa", "--plum", "Profundidade"], ["Mar", "--sea", "Fundo do mapa"], ["Mar de dia", "--sea-day", "Fundo do mapa diurno"],
+      ["Lavanda", "--lav", "Texto de apoio"], ["Lavanda clara", "--lav-soft", "Texto principal"],
+      ["Creme", "--cream", "Títulos"], ["Rosa flamingo", "--pink", "Botões e ações"],
+      ["Rosa flamingo claro", "--pink-hi", "Hover do botão"], ["Rosa flamingo escuro", "--pink-lo", "Sombra de volume"],
+      ["Rosa neon", "--hot", "Marca e destaques"], ["Laranja pôr do sol", "--orange", "Rotas, avisos, achados"],
+      ["Violeta", "--violet", "Início do degradê"], ["Orquídea", "--orchid", "Meio do degradê"], ["Pêssego", "--peach", "Fim do degradê"],
+    ];
+    const css = getComputedStyle(document.documentElement);
+    const hex = (v) => css.getPropertyValue(v).trim();
+    document.getElementById("swatches").innerHTML = COLORS.map(([n, v, u]) =>
+      `<div class="sw"><i style="background:var(${v})"></i><div><b>${n}</b><code>${hex(v).toUpperCase()}</code> · <code>${v}</code><br>${u}</div></div>`).join("");
+
+    const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+    const PAIRS = [
+      ["Lavanda clara sobre Noite", "--lav-soft", "--night", "Texto principal"], ["Lavanda sobre Crepúsculo", "--lav", "--dusk", "Texto de apoio em painéis"],
+      ["Creme sobre Noite", "--cream", "--night", "Títulos"], ["Tinta sobre Rosa flamingo", "--ink", "--pink", "Botão principal"],
+      ["Rosa flamingo sobre Noite", "--pink", "--night", "Links"], ["Rosa neon sobre Noite", "--hot", "--night", "Destaques"],
+      ["Tinta sobre Creme", "--ink", "--cream", "Logo de uma cor"], ["Laranja sobre Noite", "--orange", "--night", "Avisos"],
+    ];
+    document.getElementById("contrast").insertAdjacentHTML("beforeend", PAIRS.map(([n, f, b, u]) => {
+      const r = cr(hex(f), hex(b));
+      return `<tr><td>${n}</td><td><span style="background:var(${b});color:var(${f});padding:4px 12px;border-radius:var(--r-sm);font-weight:600;border:1px solid var(--line)">Achados</span></td><td><code>${r.toFixed(1).replace(".", ",")} : 1</code> ${r >= 4.5 ? "· passa" : "· só texto grande"}</td><td>${u}</td></tr>`;
+    }).join(""));
+
+    document.getElementById("scale").innerHTML = [4, 8, 12, 16, 24, 32, 48, 64].map((n) => `<div><i style="width:${n}px;height:${n}px"></i>${n}</div>`).join("");
+  </script>
+</body>
+</html>

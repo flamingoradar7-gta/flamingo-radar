@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Flamingo Radar, o mapa de achados</title>
+  <meta name="claude:search" content="Protótipo de um mapa interativo de achados para um jogo de mundo aberto, com o mapa da ilha em blocos e milhares de pinos reunidos pela comunidade. A pessoa liga e desliga categorias, busca um achado, abre os detalhes de cada ponto, cria uma conta local e marca o que já encontrou para acompanhar o progresso. Visual noturno com tons de lavanda, rosa e laranja de pôr do sol. Também conhecido como mapa de colecionáveis ou guia de fãs.">
+  <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/marca/simbolo-180.png">
+  <meta name="theme-color" content="#0d0c1a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Flamingo Radar">
+  <meta property="og:title" content="Flamingo Radar">
+  <meta property="og:image" content="assets/marca/compartilhamento.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="strip" id="strip">
+    <span class="strip-long" data-i18n="strip">Protótipo: mapa e achados vêm da comunidade e ainda não foram revisados por nós</span>
+    <span class="strip-short" data-i18n="stripShort">Protótipo: dados da comunidade, ainda sem revisão</span>
+    <button class="strip-close" id="stripClose" aria-label="Fechar aviso" data-i18n-aria="closeNotice">✕</button>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#" aria-label="Flamingo Radar">
+      <img class="brand-mark" src="assets/marca/simbolo.svg" alt="" width="34" height="34">
+      <span class="brand-name">Flamingo Radar</span>
+      <span class="brand-tag" data-i18n="tag">tudo VI</span>
+    </a>
+    <div class="search">
+      <input id="search" type="search" placeholder="Buscar achado" aria-label="Buscar achado" data-i18n-ph="searchPh" data-i18n-aria="searchPh">
+      <button class="icon-btn search-close" id="searchClose" aria-label="Fechar busca" data-i18n-aria="searchClose">✕</button>
+      <div class="results" id="results" hidden aria-label="Resultados da busca" data-i18n-aria="resultsAria"></div>
+    </div>
+    <button class="icon-btn search-btn" id="searchBtn" aria-label="Buscar achado" data-i18n-aria="searchPh">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.500 20.500 16 16"/></svg>
+    </button>
+    <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="langAria">
+      <button id="langPt" data-lang="pt" aria-pressed="true">PT</button><button id="langEn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="progress-pill" id="progressPill" title="Seu progresso total" data-i18n-title="progressTitle">
+      <div class="progress-bar"><span id="progressFill"></span></div>
+      <strong id="progressText">0%</strong>
+    </div>
+    <button class="btn btn-primary" id="authBtn">Entrar</button>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sheet-head" id="sideGrip">
+        <span class="sheet-grip" aria-hidden="true"></span>
+        <div id="langSlot"></div>
+        <button class="icon-btn" id="sideClose" aria-label="Fechar" data-i18n-aria="close">✕</button>
+      </div>
+      <div class="side-head">
+        <h2 data-i18n="categories">Categorias</h2>
+        <div class="side-actions">
+          <button class="link" id="allBtn" data-i18n="all">Todas</button>
+          <button class="link" id="noneBtn" data-i18n="none">Nenhuma</button>
+        </div>
+      </div>
+      <div class="cats" id="cats"></div>
+
+      <h2 class="side-title" data-i18n="goTo">Ir para</h2>
+      <select id="placeSel" aria-label="Ir para um lugar do mapa" data-i18n-aria="goToAria"></select>
+
+      <label class="toggle">
+        <input type="checkbox" id="hideFound">
+        <span data-i18n="hideFound">Ocultar os que já encontrei</span>
+      </label>
+
+      <button class="btn btn-primary wide install" id="installBtn" hidden data-i18n="install">Instalar o app</button>
+      <button class="btn btn-ghost wide" id="submitBtn" data-i18n="submit">Enviar um achado</button>
+
+      <p class="legal" data-i18n-html="legal"></p>
+      <p class="legal"><a href="marca.html" data-i18n="brandLink">Identidade visual da marca</a></p>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div class="quick" id="quick" role="group" aria-label="Filtros rápidos" data-i18n-aria="quickAria"></div>
+      <div class="count-chip" id="countChip"></div>
+
+      <button class="fab" id="menuBtn" aria-label="Abrir filtros" data-i18n-aria="menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        <span data-i18n="filters">Filtros</span>
+      </button>
+
+      <article class="detail" id="detail" hidden>
+        <button class="icon-btn close" id="detailClose" aria-label="Fechar" data-i18n-aria="close">✕</button>
+        <button class="icon-btn share" id="dShare" aria-label="Compartilhar achado" data-i18n-aria="share" data-i18n-title="share">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        </button>
+        <div class="detail-head" id="detailGrip">
+          <span class="sheet-grip" aria-hidden="true"></span>
+          <div class="detail-cat" id="dCat"></div>
+          <h3 id="dTitle"></h3>
+        </div>
+        <div class="detail-meta" id="dMeta"></div>
+        <p id="dDesc"></p>
+        <div class="detail-actions">
+          <button class="btn btn-primary" id="dToggle"></button>
+          <button class="btn btn-ghost" id="dNext" data-i18n="next">Próximo mais perto</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <form class="modal-card" id="authForm" novalidate>
+      <button type="button" class="icon-btn close" id="authClose" aria-label="Fechar" data-i18n-aria="close">✕</button>
+      <h3 id="authTitle">Criar conta</h3>
+      <p class="modal-sub" id="authSub"></p>
+      <label id="nameField"><span data-i18n="playerName">Nome de jogador</span>
+        <input id="aName" type="text" autocomplete="nickname" maxlength="24">
+      </label>
+      <label><span data-i18n="email">E-mail</span>
+        <input id="aEmail" type="email" autocomplete="email">
+      </label>
+      <label><span data-i18n="password">Senha</span>
+        <input id="aPass" type="password" autocomplete="current-password">
+      </label>
+      <p class="modal-note" id="authNote">Neste protótipo, a conta fica salva só neste aparelho.</p>
+      <p class="form-error" id="authError" hidden></p>
+      <button class="btn btn-primary wide" type="submit" id="authSubmit">Criar conta</button>
+      <button class="link center" type="button" id="authSwitch">Já tenho conta</button>
+    </form>
+  </div>
+
+  <div class="modal" id="accountModal" hidden role="dialog" aria-modal="true" aria-labelledby="accTitle">
+    <div class="modal-card">
+      <button type="button" class="icon-btn close" id="accClose" aria-label="Fechar" data-i18n-aria="close">✕</button>
+      <h3 id="accTitle"></h3>
+      <p class="modal-sub" id="accSub"></p>
+      <ul class="acc-list" id="accList"></ul>
+      <button class="btn btn-ghost wide" id="logoutBtn" data-i18n="logout">Sair da conta</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

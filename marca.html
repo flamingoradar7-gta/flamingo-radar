@@ -164,7 +164,7 @@
         <tr><td><code>logo-empilhada.png</code> (e <code>-tinta</code>)</td><td>Logo empilhada, fundo transparente, 1200 por 1200.</td></tr>
         <tr><td><code>compartilhamento.png</code></td><td>Imagem que aparece quando o link do site é compartilhado, 1200 por 630.</td></tr>
       </table></div>
-      <p class="lead" style="margin-top:var(--s3)">O desenho tem uma única fonte, <code>js/logo.js</code>. Para gerar os arquivos de novo: <code>node tools/gerar_marca.js</code>, <code>python -I tools/gerar_logo_svg.py</code> e <code>bash tools/exportar_png.sh</code>. As fontes usadas para os contornos ficam em <code>tools/fontes/</code>, com as licenças OFL.</p>
+      <p class="lead" style="margin-top:var(--s3)">O desenho tem uma única fonte, <code>js/logo.js</code>. Para gerar os arquivos de novo: <code>node 02-ferramentas/02-marca/gerar_marca.js</code>, <code>python -I 02-ferramentas/02-marca/gerar_logo_svg.py</code> e <code>bash 02-ferramentas/02-marca/exportar_png.sh</code>, rodados da pasta do projeto. As fontes usadas para os contornos ficam em <code>02-ferramentas/02-marca/fontes/</code>, com as licenças OFL.</p>
     </section>
 
     <section>
@@ -248,11 +248,11 @@
       <h2>E-mails de conta</h2>
       <p class="lead">Confirmação de e-mail, redefinição de senha, link de acesso, troca de e-mail, convite e código de confirmação seguem um só modelo: fundo Noite, cartão Crepúsculo com a faixa de pôr do sol no topo, nome em Limelight com a assinatura "tudo VI", título em creme, um único botão em pílula rosa flamingo e, no rodapé, o aviso de site de fãs e o crédito do mapa.</p>
       <ul class="rules">
-        <li>Os arquivos ficam em <code>supabase/templates/</code> e são gerados por <code>node tools/gerar_emails.js</code>. Não editar à mão: mudar o texto no gerador e rodar de novo.</li>
+        <li>Os arquivos ficam em <code>03-supabase/supabase/templates/</code> e são gerados por <code>node 02-ferramentas/03-emails/gerar_emails.js</code>. Não editar à mão: mudar o texto no gerador e rodar de novo.</li>
         <li>Programas de e-mail não leem variáveis CSS. Por isso o gerador copia os valores de <code>css/tokens.css</code> para dentro de cada e-mail; é a única exceção à regra das variáveis.</li>
         <li>O cabeçalho usa o nome em texto, sem imagem, porque muitos programas bloqueiam imagens. Quando o site tiver endereço definitivo, a logo horizontal pode entrar no lugar.</li>
         <li>Cada e-mail tem um só botão e repete o endereço em texto logo abaixo. A última linha diz o que fazer se a pessoa não pediu aquele e-mail.</li>
-        <li>A prévia de todos fica em <code>supabase/templates/previa.html</code>.</li>
+        <li>A prévia de todos fica em <code>03-supabase/supabase/templates/previa.html</code>.</li>
       </ul>
     </section>
 
@@ -275,6 +275,9 @@
       <p class="lead">Toda mudança na marca é anotada aqui, da mais nova para a mais antiga.</p>
       <div class="scroll"><table>
         <tr><th>Data</th><th>Versão</th><th>O que mudou</th></tr>
+        <tr><td>14/12/2026</td><td>1.5</td><td>
+          Pastas do projeto reorganizadas com número na frente (mapa em <code>LEIAME.md</code>, na pasta do projeto). O site fica em <code>01-site/</code> e as ferramentas em <code>02-ferramentas/</code>; os comandos deste manual foram atualizados. Nada mudou no visual.
+        </td></tr>
         <tr><td>13/12/2026</td><td>1.4</td><td>
           Foto do local no painel do achado: capturas feitas por jogadores, vindas do Open GTA 6 Map, guardadas em <code>fotos/</code>.
           Proporção 16 por 9, canto <code>--r-md</code>, contorno <code>--line</code> e legenda em <code>--t-xs</code> lavanda.
@@ -298,7 +301,7 @@
           Novo pino da categoria Flamingos.
           Cores, letras, espaços e cantos reunidos em <code>css/tokens.css</code> e aplicados ao mapa e a este manual:
           um só rosa neon (<code>#FF6B9D</code>), oito cores que estavam soltas ganharam nome, cantos reduzidos de seis para três medidas, texto corrido fixado em 16 px.
-          Logo com o nome em contornos gerada em SVG, nas versões horizontal e empilhada. A proposta que levou à escolha está em <a href="proposta-marca.html">proposta-marca.html</a>.
+          Logo com o nome em contornos gerada em SVG, nas versões horizontal e empilhada. A proposta que levou à escolha está em <code>05-registros/proposta-marca.html</code> (registro interno, fora do site).
         </td></tr>
         <tr><td>13/12/2026</td><td>0.1</td><td>Primeiro guia de identidade, com o flamingo provisório.</td></tr>
       </table></div>

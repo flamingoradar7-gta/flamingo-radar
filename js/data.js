@@ -1,4 +1,4 @@
-// Gerado por tools/import_open_map.py. Não edite à mão.
+// Gerado por 02-ferramentas/01-dados/import_open_map.py. Não edite à mão.
 // Fonte dos dados: Open GTA 6 Map (fbritoferreira), CC BY 4.0, com nomes de categoria traduzidos.
 const GROUPS = [{"id": "Collectibles", "name": "Colecionáveis"}, {"id": "Activities", "name": "Atividades"}, {"id": "Crime", "name": "Crime"}, {"id": "Places", "name": "Lugares e serviços"}, {"id": "Other", "name": "Outros"}];
 const CATEGORIES = [

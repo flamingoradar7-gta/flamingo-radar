@@ -1,6 +1,6 @@
 /* Flamingo Radar: fonte única do desenho da marca.
    A logo oficial é a Varredura. Asa-radar e Pino ficam só como registro da proposta.
-   Depois de mexer aqui, rode: node tools/gerar_marca.js
+   Depois de mexer aqui, rode: node 02-ferramentas/02-marca/gerar_marca.js
    Cada função devolve um SVG completo (viewBox 120). Modos: "cor" (fundo escuro),
    "tinta" (uma cor escura) e "creme" (uma cor clara). */
 (function () {

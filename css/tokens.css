@@ -41,6 +41,9 @@
   /* Espaço */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
 
+  /* Faixa reservada embaixo, no celular, para o selo que a hospedagem gratuita põe no canto (0 quando não há selo) */
+  --host-badge: 0px;
+
   /* Cantos */
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 99px;
 }

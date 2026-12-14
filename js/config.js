@@ -7,5 +7,5 @@ window.FLAMINGO_CONFIG = {
   supabaseKey: "sb_publishable_nY-ezhCnfIEOgaTELaYQWQ_REJWaPHq",
   // Endereços oficiais do site: neles as contas são sempre na nuvem, nunca só no aparelho.
   // Ao ganhar domínio próprio, acrescente-o aqui.
-  cloudHosts: ["flamingoradar7-gta.github.io", "localhost", "127.0.0.1"],
+  cloudHosts: ["flamingo-radar.netlify.app", "flamingoradar7-gta.github.io", "localhost", "127.0.0.1"],
 };

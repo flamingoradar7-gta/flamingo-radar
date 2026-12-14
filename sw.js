@@ -1,11 +1,11 @@
 // Flamingo Radar — uso sem internet (service worker)
 // Páginas, código e dados: busca na rede primeiro e guarda uma cópia; sem rede, usa a cópia.
 //   Assim quem está conectado sempre vê a versão mais nova.
-// Blocos do mapa: usa a cópia guardada primeiro (não mudam) e guarda cada bloco visto.
+// Blocos do mapa e fotos dos achados: usa a cópia guardada primeiro (não mudam) e guarda cada um que foi visto.
 //   A visão geral (zooms 0 a 2) é guardada de uma vez, a pedido da página (mensagem "warm").
 // Leaflet, fontes e Supabase (de outros sites): usa a cópia e atualiza por trás.
 // Ao mudar a lista SHELL_FILES ou a lógica, suba VERSION para descartar as cópias antigas.
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = "fr-shell-" + VERSION;
 const TILES = "fr-tiles-" + VERSION;
 const CDN = "fr-cdn-" + VERSION;
@@ -93,6 +93,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin === self.location.origin) {
     if (url.pathname.includes("/vendor/")) return;
     if (url.pathname.includes("/tiles/") && url.pathname.endsWith(".webp")) return e.respondWith(cacheFirst(req));
+    if (url.pathname.includes("/fotos/")) return e.respondWith(cacheFirst(req));
     return e.respondWith(networkFirst(req));
   }
   if (CDN_HOSTS.has(url.hostname)) e.respondWith(staleWhileRevalidate(req));

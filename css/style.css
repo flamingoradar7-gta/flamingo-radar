@@ -423,6 +423,9 @@ path.district:hover { fill-opacity: 0.22; }
 .detail h3 { font-family: var(--display); font-weight: 400; font-size: var(--t-xl); line-height: 1.15; margin: var(--s3) 0 var(--s2); color: var(--cream); }
 .detail-meta { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .detail-meta span { font-size: var(--t-xs); padding: 3px var(--s3); border-radius: var(--r-pill); background: var(--dusk-2); color: var(--lav-soft); }
+.detail-photo { margin: var(--s3) 0 0; }
+.detail-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--night); }
+.detail-photo figcaption { margin-top: var(--s1); font-size: var(--t-xs); color: var(--lav); }
 .detail p { margin: var(--s3) 0 var(--s4); max-height: 30vh; overflow-y: auto; }
 
 /* modais */
@@ -506,7 +509,9 @@ path.district:hover { fill-opacity: 0.22; }
   .toggle { min-height: 44px; margin: var(--s3) 0; }
   .toggle input { width: 22px; height: 22px; }
   .leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: var(--t-xl); }
-  .leaflet-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  /* com o selo da hospedagem no canto, botões e painéis de baixo sobem para não ficar atrás dele */
+  html.has-host-badge { --host-badge: var(--s8); }
+  .leaflet-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + var(--host-badge)); }
 
   /* filtros: painel que sobe de baixo */
   .sidebar {
@@ -519,7 +524,7 @@ path.district:hover { fill-opacity: 0.22; }
     max-width: 560px;
     margin: 0 auto;
     height: min(86dvh, 760px);
-    padding: 0 var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
+    padding: 0 var(--s4) calc(var(--s4) + env(safe-area-inset-bottom) + var(--host-badge));
     border: 1px solid var(--line);
     border-bottom: 0;
     border-radius: var(--r-lg) var(--r-lg) 0 0;
@@ -551,7 +556,7 @@ path.district:hover { fill-opacity: 0.22; }
     position: absolute;
     z-index: 550;
     left: var(--s3);
-    bottom: calc(var(--s5) + env(safe-area-inset-bottom));
+    bottom: calc(var(--s5) + env(safe-area-inset-bottom) + var(--host-badge));
     height: 48px;
     padding: 0 var(--s5) 0 var(--s4);
     border: 2px solid var(--ink);
@@ -572,7 +577,7 @@ path.district:hover { fill-opacity: 0.22; }
     max-height: 60%;
     display: flex;
     flex-direction: column;
-    padding: 0 var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
+    padding: 0 var(--s4) calc(var(--s4) + env(safe-area-inset-bottom) + var(--host-badge));
     border-radius: var(--r-lg) var(--r-lg) 0 0;
     border-top-width: 1px;
     border-bottom: 0;
@@ -584,6 +589,12 @@ path.district:hover { fill-opacity: 0.22; }
   .detail h3 { font-size: var(--t-lg); margin-top: var(--s2); }
   .detail p { margin: var(--s3) 0; max-height: none; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
   .detail.is-expanded p { display: block; overflow-y: auto; min-height: 0; }
+  /* foto: faixa baixa com o painel recolhido, inteira com ele aberto */
+  .detail-photo { flex: none; }
+  .detail-photo img { aspect-ratio: 3 / 1; }
+  .detail-photo figcaption { display: none; }
+  .detail.is-expanded .detail-photo img { aspect-ratio: 16 / 9; }
+  .detail.is-expanded .detail-photo figcaption { display: block; }
   .detail .btn { flex: none; min-height: 50px; }
   .detail-actions { flex: none; }
   .detail-actions #dToggle { flex: 1; }

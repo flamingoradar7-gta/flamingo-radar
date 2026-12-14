@@ -3,6 +3,10 @@
 // Contas e progresso: ver js/auth.js (Supabase quando disponível; senão, só neste navegador).
 
 const $ = (id) => document.getElementById(id);
+
+// A hospedagem gratuita do Netlify põe um selo fixo no canto inferior direito; no celular ele cobria botões.
+// A classe faz o CSS reservar espaço para ele (ver --host-badge em css/tokens.css).
+if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("has-host-badge");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n) => n.toLocaleString(i18n.locale());
 const T = (k, ...a) => i18n.t(k, ...a);
@@ -651,12 +655,23 @@ function renderDetail() {
   $("dMeta").innerHTML = chips.map((t) => `<span>${esc(t)}</span>`).join("");
   $("dDesc").textContent = desc;
   $("dDesc").hidden = !desc;
+  // foto: só é pedida quando o painel abre; se não carregar (sem rede, arquivo ausente), o painel fica sem ela
+  const img = $("dImg");
+  if (img.dataset.src !== p.photo) {
+    img.dataset.src = p.photo;
+    $("dPhoto").hidden = true;
+    if (p.photo) img.src = p.photo; else img.removeAttribute("src");
+  }
+  img.alt = p.photo ? `${T("photoAlt")}: ${name}` : "";
   $("dToggle").hidden = !c.track;
   $("dToggle").textContent = isFound ? T("unmark") : T("mark");
   $("dToggle").classList.toggle("btn-ghost", isFound);
   $("dToggle").classList.toggle("btn-primary", !isFound);
 }
 
+$("dImg").onload = () => { $("dPhoto").hidden = !$("dImg").dataset.src; };
+$("dImg").onerror = () => { $("dPhoto").hidden = true; };
+$("dPhoto").onclick = () => { if (isMobile.matches) $("detail").classList.add("is-expanded"); };
 $("detailClose").onclick = () => { state.selected = null; renderDetail(); syncHash(); };
 $("dToggle").onclick = () => toggleFound(state.selected);
 $("dNext").onclick = () => nextNearest();
@@ -1058,9 +1073,9 @@ Promise.all([
 ])
   .then(([rows, desc]) => {
     DESC = desc;
-    // [id, categoria, x, y, nome, tipo, índice da descrição, índice do pino, área]
+    // [id, categoria, x, y, nome, tipo, índice da descrição, índice do pino, área, foto (0 = sem; senão extensão em PHOTO_EXT + 1)]
     POINTS = rows.filter((r) => catById[r[1]]).map((r) => ({
-      id: r[0], cat: r[1], x: r[2], y: r[3], name: r[4], type: r[5], d: r[6], pin: PINS[r[7]], area: r[8], hay: "",
+      id: r[0], cat: r[1], x: r[2], y: r[3], name: r[4], type: r[5], d: r[6], pin: PINS[r[7]], area: r[8], photo: r[9] ? `fotos/${r[0]}.${PHOTO_EXT[r[9] - 1]}` : "", hay: "",
     }));
     buildHay();
     for (const p of POINTS) { pointById[p.id] = p; catById[p.cat].points.push(p); }

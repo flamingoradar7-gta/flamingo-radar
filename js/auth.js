@@ -41,6 +41,9 @@ const localBackend = {
     const users = lsStore.get("rl_users", {});
     return email && users[email] ? { id: email, email, name: users[email].name } : null;
   },
+  async resetPassword() { throw new Error("net"); }, // sem servidor não há como enviar o link
+  async updatePassword() { throw new Error("net"); },
+  onRecovery() {},
   async progress(user) { return lsStore.get("rl_progress_" + user.email, []); },
   async setFound(user, id, found, all) { lsStore.set("rl_progress_" + user.email, all); },
 };
@@ -54,8 +57,27 @@ function cloudBackend(sb) {
     if (msg.includes("invalid login")) return new Error("login");
     return new Error("net");
   };
+  // Quando a pessoa chega pelo link de "esqueci minha senha", o Supabase avisa com o evento PASSWORD_RECOVERY.
+  let recoveryCb = null;
+  let recoveryPending = false;
+  sb.auth.onAuthStateChange((event) => {
+    if (event !== "PASSWORD_RECOVERY") return;
+    recoveryPending = true;
+    if (recoveryCb) recoveryCb();
+  });
   return {
     mode: "cloud",
+    onRecovery(fn) { recoveryCb = fn; if (recoveryPending) fn(); },
+    async resetPassword(email) {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (error) throw new Error("net");
+    },
+    async updatePassword(pass) {
+      const { data, error } = await sb.auth.updateUser({ password: pass });
+      if (error) throw new Error((error.message || "").toLowerCase().includes("different") ? "same" : "net");
+      recoveryPending = false;
+      return toUser(data.user);
+    },
     async signUp(name, email, pass) {
       const { data, error } = await sb.auth.signUp({ email, password: pass, options: {
         data: { display_name: name },

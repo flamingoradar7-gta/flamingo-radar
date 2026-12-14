@@ -126,16 +126,17 @@
       <label id="nameField"><span data-i18n="playerName">Nome de jogador</span>
         <input id="aName" type="text" autocomplete="nickname" maxlength="24">
       </label>
-      <label><span data-i18n="email">E-mail</span>
+      <label id="emailField"><span data-i18n="email">E-mail</span>
         <input id="aEmail" type="email" autocomplete="email">
       </label>
-      <label><span data-i18n="password">Senha</span>
+      <label id="passField"><span data-i18n="password" id="passLabel">Senha</span>
         <input id="aPass" type="password" autocomplete="current-password">
       </label>
       <p class="modal-note" id="authNote">Neste protótipo, a conta fica salva só neste aparelho.</p>
       <p class="form-error" id="authError" hidden></p>
       <button class="btn btn-primary wide" type="submit" id="authSubmit">Criar conta</button>
       <button class="link center" type="button" id="authSwitch">Já tenho conta</button>
+      <button class="link center" type="button" id="authForgot" data-i18n="forgot" hidden>Esqueci minha senha</button>
     </form>
   </div>
 

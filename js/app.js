@@ -720,21 +720,34 @@ function renderProgress() {
 
 /* ---------- contas ---------- */
 function openAuth(mode, sub) {
+  // modos: "signup" (criar conta), "login" (entrar), "recover" (pedir link de nova senha), "newpass" (definir nova senha)
   state.authMode = mode;
   const signup = mode === "signup";
-  $("authTitle").textContent = signup ? T("signup") : T("login");
-  $("authSub").textContent = sub || (signup ? T("signupSub") : T("loginSub"));
+  const text = {
+    signup: ["signup", "signupSub", "signup", "haveAccount"],
+    login: ["login", "loginSub", "login", "newAccount"],
+    recover: ["recoverTitle", "recoverSub", "recoverSend", "backToLogin"],
+    newpass: ["newPassTitle", "newPassSub", "newPassSave", "backToLogin"],
+  }[mode];
+  $("authTitle").textContent = T(text[0]);
+  $("authSub").textContent = sub || T(text[1]);
   $("nameField").hidden = !signup;
-  $("authSubmit").textContent = signup ? T("signup") : T("login");
-  $("authSwitch").textContent = signup ? T("haveAccount") : T("newAccount");
-  $("aPass").autocomplete = signup ? "new-password" : "current-password";
+  $("emailField").hidden = mode === "newpass";
+  $("passField").hidden = mode === "recover";
+  $("passLabel").textContent = mode === "newpass" ? T("newPassword") : T("password");
+  $("authSubmit").textContent = T(text[2]);
+  $("authSwitch").textContent = T(text[3]);
+  $("authForgot").hidden = !(mode === "login" && backend.mode === "cloud");
+  $("aPass").autocomplete = mode === "login" ? "current-password" : "new-password";
   $("authError").hidden = true;
   $("authNote").textContent = backend.mode === "cloud" ? T("cloudNote") : T("localNote");
+  $("authNote").hidden = mode === "recover" || mode === "newpass";
   showModal("authModal");
-  (signup ? $("aName") : $("aEmail")).focus();
+  (signup ? $("aName") : mode === "newpass" ? $("aPass") : $("aEmail")).focus();
 }
 
-$("authSwitch").onclick = () => openAuth(state.authMode === "signup" ? "login" : "signup");
+$("authSwitch").onclick = () => openAuth(state.authMode === "login" ? "signup" : "login");
+$("authForgot").onclick = () => openAuth("recover");
 $("authBtn").onclick = () => (state.user ? openAccount() : openAuth("login"));
 
 $("authForm").addEventListener("submit", async (e) => {
@@ -745,9 +758,32 @@ $("authForm").addEventListener("submit", async (e) => {
   const pass = $("aPass").value;
   const fail = (msg) => { $("authError").textContent = msg; $("authError").hidden = false; };
 
+  const mode = state.authMode;
   if (signup && name.length < 2) return fail(T("errName"));
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(T("errEmail"));
-  if (pass.length < 6) return fail(T("errPass"));
+  if (mode !== "newpass" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(T("errEmail"));
+  if (mode !== "recover" && pass.length < 6) return fail(T("errPass"));
+
+  if (mode === "recover") {
+    $("authSubmit").disabled = true;
+    try { await backend.resetPassword(email); } catch { $("authSubmit").disabled = false; return fail(T("errNet")); }
+    $("authSubmit").disabled = false;
+    $("authForm").reset();
+    hideModals();
+    return toast(T("recoverSent"), 7000);
+  }
+  if (mode === "newpass") {
+    $("authSubmit").disabled = true;
+    let u;
+    try { u = await backend.updatePassword(pass); } catch (err) {
+      $("authSubmit").disabled = false;
+      return fail(T(err.message === "same" ? "errSamePass" : "errNet"));
+    }
+    $("authSubmit").disabled = false;
+    await enter(u);
+    $("authForm").reset();
+    hideModals();
+    return toast(T("newPassSaved"));
+  }
 
   $("authSubmit").disabled = true;
   let user;
@@ -969,6 +1005,7 @@ function refresh() {
 
 async function restoreSession() {
   await initBackend();
+  backend.onRecovery(() => openAuth("newpass")); // chegou pelo link de "esqueci minha senha"
   let user = null;
   try { user = await backend.session(); } catch {}
   if (user) await enter(user);

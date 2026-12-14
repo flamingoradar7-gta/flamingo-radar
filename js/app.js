@@ -679,6 +679,7 @@ async function toggleFound(id) {
     openAuth("signup", T("signupToSave"));
     return;
   }
+  await backendReady;
   const was = state.found.has(id);
   was ? state.found.delete(id) : state.found.add(id);
   paintFound(p);
@@ -759,6 +760,7 @@ $("authForm").addEventListener("submit", async (e) => {
   const fail = (msg) => { $("authError").textContent = msg; $("authError").hidden = false; };
 
   const mode = state.authMode;
+  await backendReady; // nunca cria conta antes de saber se é nuvem ou local
   if (signup && name.length < 2) return fail(T("errName"));
   if (mode !== "newpass" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(T("errEmail"));
   if (mode !== "recover" && pass.length < 6) return fail(T("errPass"));

@@ -122,18 +122,31 @@ function cloudBackend(sb) {
 
 let backend = localBackend;
 
-// Usa o Supabase se estiver configurado (js/config.js) e responder; senão, fica no modo local.
-async function initBackend() {
-  const cfg = window.FLAMINGO_CONFIG || {};
-  if (!cfg.supabaseUrl || !cfg.supabaseKey || !window.supabase) return backend;
-  try {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 4000);
-    const r = await fetch(cfg.supabaseUrl + "/auth/v1/settings", { headers: { apikey: cfg.supabaseKey }, signal: ctl.signal });
-    clearTimeout(timer);
-    if (r.ok) backend = cloudBackend(window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey));
-  } catch {
-    // sem acesso ao Supabase: segue no modo local
-  }
-  return backend;
+// Escolhe o modo de contas. Só roda uma vez; quem precisar espera por `backendReady`.
+//
+// Nos endereços oficiais do site (cloudHosts em js/config.js) o modo é sempre nuvem e é definido na hora,
+// sem teste de conexão: assim uma rede lenta nunca faz a conta de alguém ser criada só no aparelho sem aviso.
+// Se o Supabase estiver fora do ar, as ações falham com aviso de erro em vez de salvar em outro lugar.
+//
+// Em outros endereços (como o artefato do Claude, que bloqueia conexões externas), testa o acesso e,
+// se não houver, usa o modo local.
+let backendPromise = null;
+function initBackend() {
+  return (backendPromise ||= (async () => {
+    const cfg = window.FLAMINGO_CONFIG || {};
+    if (!cfg.supabaseUrl || !cfg.supabaseKey || !window.supabase) return backend;
+    const connect = () => (backend = cloudBackend(window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey)));
+    if ((cfg.cloudHosts || []).includes(location.hostname)) return connect();
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(cfg.supabaseUrl + "/auth/v1/settings", { headers: { apikey: cfg.supabaseKey }, signal: ctl.signal });
+      clearTimeout(timer);
+      if (r.ok) connect();
+    } catch {
+      // sem acesso ao Supabase: segue no modo local
+    }
+    return backend;
+  })());
 }
+const backendReady = initBackend();

@@ -5,7 +5,7 @@
 //   A visão geral (zooms 0 a 2) é guardada de uma vez, a pedido da página (mensagem "warm").
 // Leaflet, fontes e Supabase (de outros sites): usa a cópia e atualiza por trás.
 // Ao mudar a lista SHELL_FILES ou a lógica, suba VERSION para descartar as cópias antigas.
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = "fr-shell-" + VERSION;
 const TILES = "fr-tiles-" + VERSION;
 const CDN = "fr-cdn-" + VERSION;
@@ -15,7 +15,7 @@ const SHELL_FILES = [
   "./", "manifest.webmanifest",
   "css/tokens.css", "css/style.css",
   "js/config.js", "js/auth.js", "js/data.js", "js/i18n.js", "js/app.js",
-  "data/locations.json", "data/districts.json", "data/desc.pt.json", "data/desc.en.json",
+  "data/locations.json", "data/districts.json", "data/neighbourhoods.json", "data/desc.pt.json", "data/desc.en.json",
   "assets/marca/simbolo.svg", "assets/marca/favicon.svg",
 ];
 const CDN_FILES = [

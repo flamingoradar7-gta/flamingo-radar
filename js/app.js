@@ -219,6 +219,7 @@ function renderMarkers() {
     : T(searching ? "countSearch" : "countMap", pts.length, fmt(pts.length));
   renderDistricts(pts);
   renderResults(pts);
+  syncHoodsSoon(); // os pinos mudaram: os nomes de bairros se reacomodam
 }
 
 /* ---------- visão geral por distrito ---------- */
@@ -302,6 +303,68 @@ function syncOverview() {
   else { map.removeLayer(districtLayer); map.addLayer(cluster); }
 }
 map.on("zoomend", syncOverview);
+
+/* ---------- nomes de bairros ---------- */
+// Aparecem conforme o zoom (h.z vem de data/neighbourhoods.json). Quando dois nomes batem,
+// fica o bairro mais citado na fonte; o outro surge no próximo nível de zoom.
+const hoodLayer = L.layerGroup().addTo(map);
+let HOODS = [];
+function setupHoods(list) {
+  HOODS = list.map((h) => ({
+    ...h,
+    marker: L.marker(ll(h.x, h.y), {
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: 4000, // por cima dos pinos: o nome não pode sumir embaixo deles (o toque atravessa)
+      icon: L.divIcon({ className: "hood-label", html: `<span>${esc(h.name)}</span>`, iconSize: [0, 0] }),
+    }),
+  }));
+  syncHoods();
+}
+function syncHoods() {
+  const z = map.getZoom();
+  const hits = (b, list) => list.filter((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0).length;
+  const boxOf = (p, perChar, halfH, dy = 0) => {
+    const pt = map.latLngToLayerPoint(ll(p.x, p.y));
+    const half = p.name.length * perChar + 6;
+    return { x0: pt.x - half, x1: pt.x + half, y0: pt.y + dy - halfH, y1: pt.y + dy + halfH };
+  };
+  // pinos e agrupamentos na tela: o nome procura uma posição que não fique embaixo deles
+  const pins = [];
+  if (z >= 2) for (const el of map.getPanes().markerPane.children) {
+    if (el.classList.contains("hood-label") || el.classList.contains("region-label")) continue;
+    const pos = L.DomUtil.getPosition(el);
+    if (!pos) continue;
+    const x0 = pos.x + el.offsetLeft;
+    const y0 = pos.y + el.offsetTop;
+    pins.push({ x0, y0, x1: x0 + el.offsetWidth, y1: y0 + el.offsetHeight });
+  }
+  const placed = PLACES.map((p) => boxOf(p, 5.5, 14)); // os nomes dos distritos têm prioridade
+  for (const h of HOODS) {
+    let best = null;
+    if (z >= h.z) for (const dy of HOOD_SHIFTS) {
+      const b = boxOf(h, 4.4, 9, dy);
+      if (hits(b, placed)) continue;
+      const cover = hits(b, pins);
+      if (!best || cover < best.cover) best = { b, dy, cover };
+      if (!cover) break;
+    }
+    if (!best) { hoodLayer.removeLayer(h.marker); continue; }
+    placed.push(best.b);
+    hoodLayer.addLayer(h.marker);
+    const span = h.marker.getElement() && h.marker.getElement().firstChild;
+    if (span) span.style.transform = `translate(-50%, calc(-50% + ${best.dy}px))`;
+  }
+}
+const HOOD_SHIFTS = [0, -20, 20, -38, 38]; // deslocamentos testados, em px, do mais perto ao mais longe
+// Os pinos só chegam ao lugar depois da animação do zoom; o ajuste fino espera por isso.
+let hoodTimer = 0;
+function syncHoodsSoon() {
+  clearTimeout(hoodTimer);
+  hoodTimer = setTimeout(syncHoods, 320);
+}
+map.on("zoomend", syncHoods);
+map.on("moveend", syncHoodsSoon);
 
 /* ---------- barra lateral ---------- */
 function foundIn(cat) {
@@ -971,6 +1034,8 @@ Promise.all([
       renderDistricts(visiblePoints());
       syncOverview();
     });
+    // Nomes de bairros: outro extra; sem o arquivo, ficam só os nomes dos distritos.
+    fetch("data/neighbourhoods.json").then((r) => (r.ok ? r.json() : [])).catch(() => []).then(setupHoods);
   })
   .catch(() => {
     $("countChip").textContent = T("loadError");

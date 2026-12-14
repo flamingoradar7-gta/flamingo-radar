@@ -225,6 +225,23 @@ button { cursor: pointer; }
   pointer-events: none;
 }
 
+/* bairros: letra de texto, menor que a dos distritos, para os dois níveis não se confundirem */
+.hood-label span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: var(--body);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lav-soft);
+  padding: 1px var(--s2);
+  border-radius: var(--r-pill);
+  background: rgba(13, 12, 26, 0.72);
+  pointer-events: none;
+}
+
 /* visão geral: distritos tocáveis no lugar dos agrupamentos */
 .is-overview .region-label { display: none; }
 path.district { stroke: var(--pink); stroke-width: 1.5; stroke-opacity: 0.65; fill: var(--pink); fill-opacity: 0.1; cursor: pointer; }
